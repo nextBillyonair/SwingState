@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use SwingState data or code, please cite it as below."
+title: "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions"
+type: dataset
+authors:
+  - family-names: Watson
+    given-names: William
+  - family-names: Cho
+    given-names: Nicole
+  - family-names: Huyen
+    given-names: Chip
+  - family-names: Jabarian
+    given-names: Brian
+  - family-names: Mireshghallah
+    given-names: Niloofar
+repository-code: "https://github.com/nextBillyonair/SwingState"
+url: "https://github.com/nextBillyonair/SwingState"
+license: CC-BY-4.0
+date-released: "2026-12-02"
+abstract: >-
+  A prospective, longitudinal benchmark of AI election forecasters. Seven
+  language models forecast 506 House, Senate and gubernatorial races in the
+  2026 U.S. midterm elections over five weekly waves (October 6 to November 3,
+  2026), against contemporaneous Polymarket prices. The release contains
+  121,236 forecasts, 23,465 search records, saved agent states, and
+  counterfactual replays.
+keywords:
+  - forecasting
+  - language models
+  - AI agents
+  - elections
+  - prediction markets
+  - benchmark
+preferred-citation:
+  type: article
+  title: "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions"
+  authors:
+    - family-names: Watson
+      given-names: William
+    - family-names: Cho
+      given-names: Nicole
+    - family-names: Huyen
+      given-names: Chip
+    - family-names: Jabarian
+      given-names: Brian
+    - family-names: Mireshghallah
+      given-names: Niloofar
+  year: 2026
+  status: preprint
