@@ -7,8 +7,8 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](SwingState.pdf)
 [![Explorer](https://img.shields.io/badge/Explorer-live-000000.svg)](https://www.swingstatebench.com/)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-<!-- Add with the data release:
 [![Format: Parquet](https://img.shields.io/badge/Format-Parquet%20%2B%20DuckDB-4c8bf5.svg)](data/)
+<!-- Add with the Hugging Face release:
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SwingState-ffcc4d.svg)](https://huggingface.co/datasets/HF_ACCOUNT/SwingState)
 -->
 
@@ -112,8 +112,6 @@ Browse every race, model and week at **[swingstatebench.com](https://www.swingst
 
 ## What's in the release
 
-> **Note:** this repository currently holds the paper and figures. The data, loader and notebook below are added with the data release.
-
 ```
 SwingState/
 ├── data/
@@ -144,7 +142,22 @@ house:NC-05@T3/claude-opus-5-5         episode    (race × week × model)
   └ counterfactuals with this episode_id
 ```
 
+IDs and tags, with real examples (the full list is in [`data/README.md`](data/README.md#ids)):
+
+| ID or tag | Format | Example |
+|---|---|---|
+| `race_id` | `office:seat` | `house:VA-01`, `senate:GA`, `governor:AZ` |
+| `checkpoint_id` | `race_id@T<week>` | `house:VA-01@T5` |
+| `episode_id` | `checkpoint_id/model` | `house:VA-01@T5/gpt-6-luna` |
+| `question_id` | `race_id:polymarket_market_id:yes` | `house:VA-01:944282:yes` |
+| `search_id`, `cf_id` | SHA-256 hex, a join key | `bd5e34e0c7e722952086c58946a95391e4f00bc0cdb2b7a3dab1fac686bf7d67` |
+| `experiment` / `arm` / `step` | what a counterfactual changes, under which condition, at which forecast | `wording` / `paired_exact_contract_wording_opposite` / `pK` |
+
+Each episode and search has one timestamp, `as_of_utc`: the information cutoff the model was given and the date its search was limited to.
+
 The release holds 121,236 forecasts: 56,645 on the main path and 64,591 in experiments. [`data/README.md`](data/README.md) documents every column.
+
+In addition to this repository, we will release SwingState on Hugging Face, Harbor and Prime Intellect: the full model-call traces (each exact prompt in tagged parts, with the raw reply) and the forecasting tasks for agent evaluation.
 
 <!-- Add with the data release:
 ## Other places to get it

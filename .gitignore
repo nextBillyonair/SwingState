@@ -238,8 +238,3 @@ __marimo__/
 *.fdb_latexmk
 *.fls
 *.synctex.gz
-
-# Held until the data release; delete these lines to add them
-/data/
-/swingstate.py
-/quickstart.ipynb
