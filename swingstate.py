@@ -53,9 +53,9 @@ def counterfactuals() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=None)
-def markets() -> pd.DataFrame:
+def polymarket() -> pd.DataFrame:
     """Polymarket prices: kind = 'daily' closes, or 'at_forecast' quotes taken when models forecast."""
-    return pd.read_parquet(DATA / "markets.parquet")
+    return pd.read_parquet(DATA / "polymarket.parquet")
 
 
 def searches(race_id: str | None = None, model: str | None = None, with_results: bool = False) -> pd.DataFrame:

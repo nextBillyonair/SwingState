@@ -12,7 +12,7 @@ The following content belongs to its sources. The CC BY 4.0 license does not cov
 | Content | Where it appears | Source |
 |---|---|---|
 | Web page excerpts and page titles returned by search | `data/searches.parquet` (`results`) | The publishers of each page, retrieved through [Exa](https://exa.ai) |
-| Market prices, contract text and resolutions | `data/markets.parquet`; `data/elections.csv` (`contract_question`, `contract_rules`, `dem_won`, `outcome`, `resolved_at`) | [Polymarket](https://polymarket.com) |
+| Market prices, contract text and resolutions | `data/polymarket.parquet`; `data/elections.csv` (`contract_question`, `contract_rules`, `dem_won`, `outcome`, `resolved_at`) | [Polymarket](https://polymarket.com) |
 | Race ratings | `data/elections.csv` (`cook_rating`) | [The Cook Political Report](https://www.cookpolitical.com) |
 
 ## Model outputs

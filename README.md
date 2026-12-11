@@ -119,7 +119,7 @@ SwingState/
 │   ├── episodes.parquet         # 17,710 race × week × model trajectories
 │   ├── searches.parquet         # 23,465 executed searches (234,344 ranked results with excerpts) + 1,050 unsent search plans
 │   ├── counterfactuals.parquet  # 66,238 replays of saved episodes under one controlled change
-│   ├── markets.parquet          # Polymarket daily prices and the quotes taken at forecast time
+│   ├── polymarket.parquet       # Polymarket daily prices and the quotes taken at forecast time
 │   ├── experiments.yaml         # what each of the 24 experiments changes and how to compare arms
 │   ├── prompts.yaml             # prompt templates for each step
 │   └── README.md                # every column, ID and convention
