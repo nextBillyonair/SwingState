@@ -210,7 +210,7 @@ GROUP BY 1 ORDER BY 2;
 
 ## Acknowledgements
 
-We thank [Polymarket](https://polymarket.com) for market prices and resolutions, [Exa](https://exa.ai) for supporting this work with search credits, and Shubhaankar Gupta for help preparing the website. [OpenAI](https://openai.com) provided GPT API credits to Chip Huyen.
+We thank [Polymarket](https://polymarket.com) for market prices and resolutions, [Exa](https://exa.ai) for supporting this work with search credits, the OpenAI Grove program for providing API credits to Chip Huyen, and Shubhaankar Gupta for help preparing the website. Polymarket also gave an unrestricted research gift to Brian Jabarian. All authors had full editorial control over the decision to publish, and this paper represents only their personal views.
 
 ## Citation
 
