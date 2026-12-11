@@ -210,7 +210,7 @@ GROUP BY 1 ORDER BY 2;
 
 ## Acknowledgements
 
-We thank [Polymarket](https://polymarket.com) for market prices and resolutions, [Exa](https://exa.ai) for supporting this work with search credits, and Shubhaankar Gupta for help preparing the website.
+We thank [Polymarket](https://polymarket.com) for market prices and resolutions, [Exa](https://exa.ai) for supporting this work with search credits, and Shubhaankar Gupta for help preparing the website. [OpenAI](https://openai.com) provided GPT API credits to Chip Huyen.
 
 ## Citation
 
