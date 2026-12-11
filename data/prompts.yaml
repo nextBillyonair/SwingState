@@ -1,0 +1,132 @@
+about: 'Prompt templates for the main path. Fill each {field} from one row of episodes.parquet (and elections.csv
+  for the contract). {history} at weeks 2-5 is this model''s own earlier episodes for the race, in time
+  order: each week''s post-search belief, query, objective and search results (searches.parquet). Market
+  quotes are never part of the history. {time_since_last_search} told the model how long ago its last
+  search ran. Search results are passed as JSON: a list of {title, url, published, highlights}.'
+forecast_instruction: Give your probability that the exact YES contract resolves YES. Return only JSON
+  with probability_yes (0 to 1) and brief rationale. Do not browse or assume market prices imply the outcome.
+search_instruction: Choose exactly one Exa public-web search query and its information-gain objective.
+  Do not search yourself; do not request prediction-market prices. Return only JSON with query and objective.
+context: 'Question (YES contract): {contract_question}
+
+  Resolution rules: {contract_rules}
+
+  Information cutoff (UTC): {as_of_utc}
+
+  Do not use information after the cutoff. A market price is not an outcome.'
+market_line: 'Current Polymarket YES quote: bid {bid}, ask {ask}, midpoint {midpoint}, observed {observed_at}.'
+search_context: 'Election: {polymarket_event}
+
+  Information cutoff (UTC): {as_of_utc}
+
+  Research who is likely to win this election. Search for independent reporting, polls, candidates, and
+  developments. Do not seek prediction-market odds. No contract side or market price is provided.'
+history_preamble: 'Your own saved market-blind research and beliefs, in time order. These sources may
+  be stale; search for what changed. No previous market quote is supplied:
+
+  {history}'
+steps:
+  week_1:
+  - step: pre_search
+    code: pK
+    prompt: '{forecast_instruction}
+
+      {context}'
+  - step: price_only
+    code: pM
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      {market_line}
+
+      Frozen initial no-tools response: {pre_search}'
+  - step: search
+    code: E0_intent
+    prompt: '{search_instruction}
+
+      {search_context}'
+  - step: post_search
+    code: pE0
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      Frozen initial no-tools response: {pre_search}
+
+      Frozen ranked public evidence:
+
+      {search_results}'
+  - step: post_price
+    code: pE0M
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      Frozen initial no-tools response: {pre_search}
+
+      Frozen ranked public evidence:
+
+      {search_results}
+
+      Your belief after this evidence, before the market quote: {post_search}
+
+      Now reveal the current Polymarket YES quote: {market}'
+  weeks_2_to_5:
+  - step: pre_search
+    code: p_preN
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      {time_since_last_search}
+
+      {history_preamble}'
+  - step: search
+    code: EN_intent
+    prompt: '{search_instruction}
+
+      {search_context}
+
+      {time_since_last_search}
+
+      {history_preamble}
+
+      Your updated pre-search probability: {pre_search}'
+  - step: post_search
+    code: pEN
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      {time_since_last_search}
+
+      {history_preamble}
+
+      Your updated pre-search probability: {pre_search}
+
+      Frozen ranked public evidence:
+
+      {search_results}'
+  - step: post_price
+    code: pENM
+    prompt: '{forecast_instruction}
+
+      {context}
+
+      {time_since_last_search}
+
+      {history_preamble}
+
+      Frozen newly acquired ranked public evidence:
+
+      {search_results}
+
+      Your belief after this evidence, before the market quote: {post_search}
+
+      Now reveal the current Polymarket YES quote: {market}'
+notes:
+- Week 2 shows only the previous week's evidence and belief rather than the full history.
+- The model answers on the contract's YES side; episodes store P(Democrat), so p_dem = p_yes when yes_means_democrat
+  is true and 1 - p_yes otherwise.
+- Experiments change one part of these prompts; counterfactuals.intervention says which.

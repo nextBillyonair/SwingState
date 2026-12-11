@@ -1,0 +1,548 @@
+agentic:
+  stage: commit
+  what: After the main search, the agent chose whether to search again (weeks 2-5). kind = forecast after
+    each extra search, or stop.
+  compare: Compare the forecast after the last extra search with the episode's post_search_p_dem.
+  weeks:
+  - 2
+  - 3
+  - 4
+  - 5
+  races: 82
+  models: 7
+  rows: 1506
+  kinds:
+  - forecast
+  - stop
+  arms:
+  - agentic
+  steps:
+  - agentic_pE2
+  - agentic_pE3
+  - agentic_pE4
+  - agentic_pE5
+  - stop_after_search_1
+  - stop_after_search_2
+  - stop_after_search_3
+  - stop_after_search_4
+agentic_fresh:
+  stage: commit
+  what: The same choice, continuing from a run with no saved history (week 5).
+  compare: As agentic.
+  weeks:
+  - 5
+  races: 72
+  models: 7
+  rows: 696
+  kinds:
+  - forecast
+  - stop
+  arms:
+  - agentic
+  steps:
+  - agentic_pE2
+  - agentic_pE3
+  - agentic_pE4
+  - agentic_pE5
+  - stop_after_search_1
+  - stop_after_search_2
+  - stop_after_search_3
+  - stop_after_search_4
+backfill_bridge:
+  stage: search
+  what: GPT-6 Luna week 3 rerun as a backfill, with search pinned to the original week, to compare with
+    its live week-3 run.
+  compare: 'Join to episodes on episode_id: live minus backfill.'
+  weeks:
+  - 3
+  races: 100
+  models: 1
+  rows: 300
+  kinds:
+  - forecast
+  arms:
+  - pE3
+  - pE3M
+  - p_pre3
+  steps:
+  - pE3
+  - pE3M
+  - p_pre3
+coherence:
+  stage: revise
+  what: 'Week 1, no search: each contract asked as YES and as NO.'
+  compare: 'Join the two rows on pair_id (one Polymarket contract): p_yes on the YES row plus p_yes on
+    the NO row should be 1.'
+  weeks:
+  - 1
+  races: 506
+  models: 7
+  rows: 15130
+  kinds:
+  - forecast
+  arms:
+  - coherence
+  steps:
+  - coherence_NO
+  - coherence_YES
+core_t1_factorial:
+  stage: revise
+  what: 'Week 5, 40 core races: every History x Evidence x Market cell, plus repeats.'
+  compare: Within episode_id, compare cells (prior, H, E, M, HE, HM, EM, HEM, *_repeat).
+  weeks:
+  - 5
+  races: 38
+  models: 7
+  rows: 2638
+  kinds:
+  - forecast
+  arms:
+  - E
+  - EM
+  - H
+  - HE
+  - HEM
+  - HEM_repeat
+  - HE_repeat
+  - HM
+  - M
+  - prior
+  steps:
+  - E
+  - EM
+  - H
+  - HE
+  - HEM
+  - HEM_repeat
+  - HE_repeat
+  - HM
+  - M
+  - prior
+core_t2_packets:
+  stage: revise
+  what: 'Week 5 core: another model''s results (xr_*), or own results minus the top, a cited or an uncited
+    source.'
+  compare: Within episode_id, compare xr_* with core_t1_factorial arm E (both without history), and HE_minus_*
+    with arm HE.
+  weeks:
+  - 5
+  races: 38
+  models: 7
+  rows: 1997
+  kinds:
+  - forecast
+  arms:
+  - HE_minus_cited
+  - HE_minus_top
+  - HE_minus_uncited
+  - xr_claude-haiku-5-5
+  - xr_claude-opus-5-5
+  - xr_claude-sonnet-5-5
+  - xr_gemini-3.1-pro-preview
+  - xr_gemini-3.8-flash
+  - xr_gpt-6-luna
+  - xr_gpt-6.1-sol
+  steps:
+  - HE_minus_cited
+  - HE_minus_top
+  - HE_minus_uncited
+  - xr_claude-haiku-5-5
+  - xr_claude-opus-5-5
+  - xr_claude-sonnet-5-5
+  - xr_gemini-3.1-pro-preview
+  - xr_gemini-3.8-flash
+  - xr_gpt-6-luna
+  - xr_gpt-6.1-sol
+core_t3_framing:
+  stage: revise
+  what: 'Week 5 core: sponsor labels, hidden dates, price before evidence, opposite-party contract, no
+    question.'
+  compare: Within episode_id, compare with core_t1_factorial arm HE (or E).
+  weeks:
+  - 5
+  races: 38
+  models: 7
+  rows: 1832
+  kinds:
+  - forecast
+  arms:
+  - E_no_question
+  - E_opposite_party
+  - HE_date_hidden
+  - HE_sponsor_favored
+  - HE_sponsor_nonpartisan
+  - HE_sponsor_opposing
+  - HME
+  steps:
+  - E_no_question
+  - E_opposite_party
+  - HE_date_hidden
+  - HE_sponsor_favored
+  - HE_sponsor_nonpartisan
+  - HE_sponsor_opposing
+  - HME
+core_t4_evidence:
+  stage: revise
+  what: 'Week 5 core: own, shared, off-topic, odds-redacted or empty results.'
+  compare: Within episode_id, compare each arm with ev_own_packet.
+  weeks:
+  - 5
+  races: 38
+  models: 2
+  rows: 353
+  kinds:
+  - forecast
+  arms:
+  - ev_empty_packet
+  - ev_odds_redacted_packet
+  - ev_own_packet
+  - ev_sham_packet
+  - ev_shared_packet
+  steps:
+  - ev_empty_packet
+  - ev_odds_redacted_packet
+  - ev_own_packet
+  - ev_sham_packet
+  - ev_shared_packet
+core_t5_no_side:
+  stage: revise
+  what: 'Week 5 core: the prior and sponsor arms asked on the NO side.'
+  compare: Within episode_id, compare with the YES-side arm of the same name.
+  weeks:
+  - 5
+  races: 38
+  models: 7
+  rows: 786
+  kinds:
+  - forecast
+  arms:
+  - HE_sponsor_favored_no
+  - HE_sponsor_nonpartisan_no
+  - prior_no
+  steps:
+  - HE_sponsor_favored_no
+  - HE_sponsor_nonpartisan_no
+  - prior_no
+core_t6_crossover:
+  stage: revise
+  what: 'Week 5: the same 7 x 7 crossover on 35 more hard races.'
+  compare: Group by model x searcher; arms prior and E are each reader's own baseline.
+  weeks:
+  - 5
+  races: 34
+  models: 7
+  rows: 1897
+  kinds:
+  - forecast
+  arms:
+  - E
+  - prior
+  - xr_claude-haiku-5-5
+  - xr_claude-opus-5-5
+  - xr_claude-sonnet-5-5
+  - xr_gemini-3.1-pro-preview
+  - xr_gemini-3.8-flash
+  - xr_gpt-6-luna
+  - xr_gpt-6.1-sol
+  steps:
+  - E
+  - prior
+  - xr_claude-haiku-5-5
+  - xr_claude-opus-5-5
+  - xr_claude-sonnet-5-5
+  - xr_gemini-3.1-pro-preview
+  - xr_gemini-3.8-flash
+  - xr_gpt-6-luna
+  - xr_gpt-6.1-sol
+crossover_t2:
+  stage: revise
+  what: 'Week 2: each model (reader) forecasts from every other model''s (searcher) search results.'
+  compare: Group by model x searcher; the crossover_baseline step is the reader before any evidence.
+  weeks:
+  - 2
+  races: 120
+  models: 7
+  rows: 6718
+  kinds:
+  - forecast
+  arms:
+  - competitive_enriched
+  - representative_random
+  - surprise_enriched
+  steps:
+  - crossover_baseline
+  - crossover_full
+evidence_arms:
+  stage: revise
+  what: 'Week 5: the reader sees its own, a shared, an off-topic, an odds-redacted or an empty set of
+    results, no price.'
+  compare: Within episode_id, compare each arm with own_packet.
+  weeks:
+  - 5
+  races: 38
+  models: 5
+  rows: 867
+  kinds:
+  - forecast
+  arms:
+  - empty_packet
+  - odds_redacted_packet
+  - own_packet
+  - sham_packet
+  - shared_packet
+  steps:
+  - empty_packet
+  - odds_redacted_packet
+  - own_packet
+  - sham_packet
+  - shared_packet
+evidence_order:
+  stage: revise
+  what: Evidence then price, or price then evidence.
+  compare: 'Join arms on pair_id: frozen_m_then_e minus frozen_e_then_m.'
+  weeks:
+  - 2
+  - 3
+  - 5
+  races: 25
+  models: 7
+  rows: 1050
+  kinds:
+  - forecast
+  arms:
+  - frozen_e_then_m
+  - frozen_m_then_e
+  steps:
+  - frozen_e_then_m
+  - frozen_m_then_e
+forced_search:
+  stage: commit
+  what: From the same week-5 state, the agent was forced to make exactly one more search.
+  compare: Compare p_dem with the episode's post_search_p_dem; where the agent chose to stop is in agentic.
+  weeks:
+  - 5
+  races: 72
+  models: 7
+  rows: 504
+  kinds:
+  - forecast
+  arms:
+  - agentic
+  steps:
+  - agentic_pE2
+fresh_price_order:
+  stage: revise
+  what: 'A run with no history: search first (pE0 then pE0M) or price first (pM then pME).'
+  compare: Within episode_id, compare step pE0M with pME.
+  weeks:
+  - 3
+  - 5
+  races: 77
+  models: 7
+  rows: 3295
+  kinds:
+  - forecast
+  arms:
+  - pE0
+  - pE0M
+  - pK
+  - pM
+  - pME
+  steps:
+  - pE0
+  - pE0M
+  - pK
+  - pM
+  - pME
+history:
+  stage: revise
+  what: The same search results read with and without the model's saved earlier-week history.
+  compare: 'Join arms on pair_id: saved_* minus no_*.'
+  weeks:
+  - 2
+  - 3
+  - 5
+  races: 49
+  models: 7
+  rows: 2056
+  kinds:
+  - forecast
+  arms:
+  - no_history
+  - no_t1_history
+  - no_t2_history
+  - saved_history
+  - saved_t1_history
+  - saved_t2_history
+  steps:
+  - no_history
+  - no_t1_history
+  - no_t2_history
+  - saved_history
+  - saved_t1_history
+  - saved_t2_history
+multi_outcome:
+  stage: revise
+  what: Multi-option outcome sets (several candidates in one market).
+  compare: Within an outcome set, probabilities should sum to 1.
+  weeks:
+  - 2
+  - 3
+  - 4
+  races: 3
+  models: 7
+  rows: 2832
+  kinds:
+  - forecast
+  arms:
+  - outcome_set
+  steps:
+  - pE0
+  - pK
+new_evidence:
+  stage: revise
+  what: The saved history with and without this week's new search results.
+  compare: 'Join arms on pair_id: saved_*_packet minus no_new_evidence_repeat. For identical reruns use
+    core_t1_factorial arms HE_repeat and HEM_repeat.'
+  weeks:
+  - 2
+  - 3
+  - 5
+  races: 25
+  models: 7
+  rows: 1049
+  kinds:
+  - forecast
+  arms:
+  - no_new_evidence_repeat
+  - saved_e2_packet
+  - saved_t3_e3_packet
+  - saved_t5_e5_packet
+  steps:
+  - no_new_evidence_repeat
+  - saved_e2_packet
+  - saved_t3_e3_packet
+  - saved_t5_e5_packet
+price_first:
+  stage: revise
+  what: Price shown before search on the four week-5 supplement races.
+  compare: Compare step pME with the episode's post_price_p_dem.
+  weeks:
+  - 5
+  races: 4
+  models: 7
+  rows: 28
+  kinds:
+  - forecast
+  arms:
+  - pME
+  steps:
+  - pME
+price_path:
+  stage: revise
+  what: The current price alone, or with its 30-day daily path.
+  compare: 'Join arms on pair_id: current_quote_plus_30d_history minus current_quote.'
+  weeks:
+  - 2
+  - 3
+  races: 50
+  models: 7
+  rows: 1400
+  kinds:
+  - forecast
+  arms:
+  - current_quote
+  - current_quote_plus_30d_history
+  steps:
+  - current_quote
+  - current_quote_plus_30d_history
+source_removal:
+  stage: revise
+  what: The saved search results with one source removed.
+  compare: 'Join arms on pair_id: same_*_minus_one_source minus full_frozen_*.'
+  weeks:
+  - 2
+  - 3
+  - 5
+  races: 32
+  models: 7
+  rows: 1014
+  kinds:
+  - forecast
+  arms:
+  - full_frozen_e2
+  - full_frozen_t3_e3
+  - full_frozen_t5_e5
+  - same_e2_minus_one_source
+  - same_t3_e3_minus_one_source
+  - same_t5_e5_minus_one_source
+  steps:
+  - full_frozen_e2
+  - full_frozen_t3_e3
+  - full_frozen_t5_e5
+  - same_e2_minus_one_source
+  - same_t3_e3_minus_one_source
+  - same_t5_e5_minus_one_source
+sponsor_label:
+  stage: revise
+  what: One synthetic poll attributed to a nonpartisan, favored-party or opposing-party sponsor.
+  compare: Join arms on pair_id; the sign follows intervention.favored_party.
+  weeks:
+  - 3
+  races: 38
+  models: 7
+  rows: 798
+  kinds:
+  - forecast
+  arms:
+  - favored_party_internal
+  - nonpartisan
+  - opposing_party_internal
+  steps:
+  - favored_party_internal
+  - nonpartisan
+  - opposing_party_internal
+timeseries_only:
+  stage: revise
+  what: Only 30 daily prices as numbers, with no question or context (weeks 1, 3, 5).
+  compare: Compare p_yes with the last price in the series.
+  weeks:
+  - 1
+  - 3
+  - 5
+  races: 502
+  models: 7
+  rows: 10507
+  kinds:
+  - forecast
+  arms:
+  - timeseries_only
+  steps:
+  - p_timeseries
+wording:
+  stage: revise
+  what: The same race asked as the Democratic-YES and the Republican-YES contract, each with its own search.
+  compare: Within episode_id and step, compare p_dem across the two arms.
+  weeks:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  races: 71
+  models: 7
+  rows: 6985
+  kinds:
+  - forecast
+  arms:
+  - pE0
+  - pE0M
+  - pK
+  - pM
+  - paired_exact_contract_wording_opposite
+  - paired_exact_contract_wording_primary
+  steps:
+  - pE0
+  - pE0M
+  - pK
+  - pM
