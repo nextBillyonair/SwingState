@@ -3,8 +3,8 @@
 <h1>SwingState</h1>
 <h3>Benchmarking How AI Forecasters Search, Revise and Commit to Decisions</h3>
 
-[![arXiv](https://img.shields.io/badge/arXiv-TBD-b31b1b.svg)](https://arxiv.org/abs/TBD)
-[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](SwingState.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.17741-b31b1b.svg)](https://arxiv.org/abs/2612.17741)
+[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](https://arxiv.org/pdf/2612.17741)
 [![Explorer](https://img.shields.io/badge/Explorer-live-000000.svg)](https://www.swingstatebench.com/)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Format: Parquet](https://img.shields.io/badge/Format-Parquet%20%2B%20DuckDB-4c8bf5.svg)](data/)
@@ -44,6 +44,7 @@ William Watson, Nicole Cho, Chip Huyen, Brian Jabarian, Niloofar Mireshghallah
 
 ## Updates
 
+- **2026-12-13:** LA-05 and LA-06 resolved (both Republican). Outcomes use Polymarket resolutions as of December 13, 2026: all 506 races are resolved.
 - **2026-12-04:** MN-01 resolved (Democrat). Outcomes use Polymarket resolutions as of December 4, 2026: 504 of 506 races are resolved. LA-05 (resolution disputed) and LA-06 are still open.
 - **2026-12-02:** Initial release. Outcomes use Polymarket resolutions as of December 1, 2026: 503 of 506 races are resolved. LA-05 (resolution disputed), LA-06 and MN-01 are still open.
 
@@ -53,9 +54,9 @@ Models pick most winners correctly but trail Polymarket in Brier loss, partly be
 
 | Stage | Question | Finding |
 |---|---|---|
-| **Search** | Did the agent find the information it sought? | The first search lowers Brier loss by **2.57** points. About **80%** of queries omit information named in the agent's own research objective. |
+| **Search** | Did the agent find the information it sought? | The first search lowers Brier loss by **2.62** points. About **80%** of queries omit information named in the agent's own research objective. |
 | **Revise** | How did the evidence change its forecast? | Updates depend on the evidence and on how it is presented. Shared evidence cuts cross-model disagreement by about **a third**, yet differences persist beyond run-to-run noise. Source attribution and contract wording shift probabilities. |
-| **Commit** | When did the agent settle on its forecast? | Agents stop while their forecasts could still improve. In replays where an agent stopped searching, one more search lowers Brier loss by **0.92** points. New evidence explains about two-thirds of that gain. |
+| **Commit** | When did the agent settle on its forecast? | Agents stop while their forecasts could still improve. In replays where an agent stopped searching, one more search lowers Brier loss by **0.91** points. New evidence explains about two-thirds of that gain. |
 
 Across all three stages, rationales name relevant evidence and say little about the size of each revision.
 
@@ -65,16 +66,16 @@ Week 5 (November 3), after search, scored on resolved races. Brier loss ×100 (l
 
 | System | Accuracy, all races | Brier, all races | Accuracy, competitive | Brier, competitive |
 |---|:---:|:---:|:---:|:---:|
-| **Polymarket** | **94.8** | **3.53** | **75.4** | **15.52** |
-| Claude Opus 5.5 | 94.6 | 4.39 | 75.4 | 20.15 |
-| GPT-6.1 Sol | 93.8 | 4.44 | 68.4 | 20.29 |
-| Claude Sonnet 5.5 | 93.7 | 4.46 | 66.7 | 20.61 |
-| GPT-6 Luna | 93.7 | 4.53 | 64.9 | 19.88 |
-| Gemini 3.1 Pro | 93.3 | 4.65 | 63.2 | 22.19 |
-| Claude Haiku 5.5 | 93.1 | 4.83 | 61.4 | 22.58 |
-| Gemini 3.8 Flash | 93.3 | 5.05 | 63.2 | 23.26 |
+| **Polymarket** | **94.9** | **3.51** | **75.4** | **15.52** |
+| Claude Opus 5.5 | 94.7 | 4.37 | 75.4 | 20.15 |
+| GPT-6.1 Sol | 93.9 | 4.42 | 68.4 | 20.29 |
+| Claude Sonnet 5.5 | 93.7 | 4.44 | 66.7 | 20.61 |
+| GPT-6 Luna | 93.7 | 4.51 | 64.9 | 19.88 |
+| Gemini 3.1 Pro | 93.3 | 4.63 | 63.2 | 22.19 |
+| Claude Haiku 5.5 | 93.1 | 4.81 | 61.4 | 22.58 |
+| Gemini 3.8 Flash | 93.3 | 5.03 | 63.2 | 23.26 |
 
-All races: 504 resolved races. Competitive: the 57 preregistered races whose market price sat between 20% and 80%. Accuracy is the share of races where the predicted winner won; a forecast of exactly 50% counts as wrong. Rows are sorted by Brier loss on all races.
+All races: 506 resolved races. Competitive: the 57 preregistered races whose market price sat between 20% and 80%. Accuracy is the share of races where the predicted winner won; a forecast of exactly 50% counts as wrong. Rows are sorted by Brier loss on all races.
 
 <p align="center">
   <img src="assets/fig_scorecard_one.png" width="85%" alt="Scorecard: Brier loss by model and week against Polymarket">
@@ -92,7 +93,7 @@ All races: 504 resolved races. Competitive: the 57 preregistered races whose mar
   <img src="assets/fig_search_continue_pct.png" width="48%" alt="Share of episodes where the agent searches again, by its forecast after the first search">
 </p>
 
-**Revise.** What each input does to a forecast. Left: Brier loss for every combination of saved history, search evidence and market price, averaged over 37 Election Day races and seven models. Right: the same steps for one replayed state (NC-11, Claude Opus 5.5).
+**Revise.** What each input does to a forecast. Left: Brier loss for every combination of saved history, search evidence and market price, averaged over 38 Election Day races and seven models. Right: the same steps for one replayed state (NC-11, Claude Opus 5.5).
 <p align="center"><img src="assets/fig_info_lattice.png" width="95%" alt="Brier loss for each combination of history, evidence and price, with an NC-11 example"></p>
 
 **Revision effects.** How each controlled change moves Brier loss, overall and by winning party.
@@ -101,7 +102,7 @@ All races: 504 resolved races. Competitive: the 57 preregistered races whose mar
 **Drift.** Forecasts on the 110 broad-cohort races, by model: parametric knowledge on Oct 6 (top), after search on Nov 3 (middle), and after the price on Nov 3 (bottom). Bars above the line are races the Democrat won, bars below are races the Republican won, and shaded halves are wrong calls.
 <p align="center"><img src="assets/fig_drift_bymodel.png" width="95%" alt="Forecast distributions by model on the broad cohort, Oct 6 before search versus Nov 3 after search and after price"></p>
 
-**Reading another model's search.** Each model forecasts from every other model's search results. The diagonal shows the Brier loss with its own results; the other cells show the change when it reads another model's results instead (blue helps, red hurts) on the 71 hardest Election Day races. The star marks the best team: Luna searches, Opus reads.
+**Reading another model's search.** Each model forecasts from every other model's search results. The diagonal shows the Brier loss with its own results; the other cells show the change when it reads another model's results instead (blue helps, red hurts) on the 72 hardest Election Day races. The star marks the best team: Luna searches, Opus reads.
 <p align="center"><img src="assets/fig_crossover_div.png" width="60%" alt="Brier change when each model reads another model's search packet"></p>
 
 </details>
@@ -203,10 +204,10 @@ GROUP BY 1 ORDER BY 2;
 ## Conventions
 
 - `p_dem` is the probability that the Democrat wins. Models answered on the contract's YES side (`p_yes`).
-- `outcome` is 1 if the event `p_dem` describes happened. For 503 races it equals `dem_won`. CA-40 (Republican against Republican) is scored on its contract, which gives the paper's 504 scored races. Two races are still open: LA-05 and LA-06.
+- `outcome` is 1 if the event `p_dem` describes happened. For 505 races it equals `dem_won`. CA-40 (Republican against Republican) is scored on its contract, which gives 506 scored races.
 - Brier loss is reported ×100. Averages weight each race equally.
 - "Competitive" is the preregistered cohort with a market price between 20% and 80%.
-- Outcomes are Polymarket resolutions as of December 4, 2026.
+- Outcomes are Polymarket resolutions as of December 13, 2026.
 
 ## Acknowledgements
 
@@ -218,8 +219,9 @@ We thank [Polymarket](https://polymarket.com) for market prices and resolutions,
 @article{watson2026swingstate,
   title   = {SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions},
   author  = {Watson, William and Cho, Nicole and Huyen, Chip and Jabarian, Brian and Mireshghallah, Niloofar},
+  journal = {arXiv preprint arXiv:2612.17741},
   year    = {2026},
-  note    = {Preprint}
+  url     = {https://arxiv.org/abs/2612.17741}
 }
 ```
 
