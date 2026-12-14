@@ -216,12 +216,14 @@ We thank [Polymarket](https://polymarket.com) for market prices and resolutions,
 ## Citation
 
 ```bibtex
-@article{watson2026swingstate,
-  title   = {SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions},
-  author  = {Watson, William and Cho, Nicole and Huyen, Chip and Jabarian, Brian and Mireshghallah, Niloofar},
-  journal = {arXiv preprint arXiv:2612.17741},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2612.17741}
+@misc{watson2026swingstatebenchmarkingaiforecasters,
+      title={SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions},
+      author={William Watson and Nicole Cho and Chip Huyen and Brian Jabarian and Niloofar Mireshghallah},
+      year={2026},
+      eprint={2612.17741},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.17741},
 }
 ```
 
