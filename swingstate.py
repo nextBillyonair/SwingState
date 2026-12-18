@@ -147,7 +147,7 @@ def prompt(episode_id: str, step: str = "post_search") -> str:
     Approximate in three places: the market quote shows only the midpoint (bid and ask are
     not in the release); the week 2-5 history is rebuilt from earlier episodes; and the line
     saying how long ago the last search ran is left out. The stated cutoff is as_of_utc,
-    which for backfill episodes is the original wave time, as the model was told.
+    as the model was told.
     """
     import yaml
 
