@@ -8,9 +8,7 @@
 [![Explorer](https://img.shields.io/badge/Explorer-live-000000.svg)](https://www.swingstatebench.com/)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Format: Parquet](https://img.shields.io/badge/Format-Parquet%20%2B%20DuckDB-4c8bf5.svg)](data/)
-<!-- Add with the Hugging Face release:
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SwingState-ffcc4d.svg)](https://huggingface.co/datasets/HF_ACCOUNT/SwingState)
--->
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-SwingState-ffcc4d.svg)](https://huggingface.co/datasets/billwat/SwingStatehf)
 
 William Watson, Nicole Cho, Chip Huyen, Brian Jabarian, Niloofar Mireshghallah
 
@@ -158,14 +156,14 @@ Each episode and search has one timestamp, `as_of_utc`: the information cutoff t
 
 The release holds 121,236 forecasts: 56,645 on the main path and 64,591 in experiments. [`data/README.md`](data/README.md) documents every column.
 
-In addition to this repository, we will release SwingState on Hugging Face, Harbor and Prime Intellect: the full model-call traces (each exact prompt in tagged parts, with the raw reply) and the forecasting tasks for agent evaluation.
+The full model-call traces (each exact prompt in tagged parts, with the raw reply) are on [Hugging Face](https://huggingface.co/datasets/billwat/SwingStatehf). We will release the forecasting tasks for agent evaluation on Harbor and Prime Intellect.
 
 <!-- Add with the data release:
 ## Other places to get it
 
 | Where | What it adds |
 |---|---|
-| [Hugging Face](https://huggingface.co/datasets/HF_ACCOUNT/SwingState) | The same tables, loadable with `datasets.load_dataset("HF_ACCOUNT/SwingState", "episodes")`, plus two larger tables kept out of this repository: `calls` (74,355 main-path model calls with the exact prompt sent, tagged prompt parts and the raw reply) and `replays` (66,238 counterfactual calls, each linked to the call it changes). |
+| [Hugging Face](https://huggingface.co/datasets/billwat/SwingStatehf) | The same tables, loadable with `datasets.load_dataset("billwat/SwingStatehf", "episodes")`, plus two larger tables kept out of this repository: `calls` (74,355 main-path model calls with the exact prompt sent, tagged prompt parts and the raw reply) and `replays` (66,238 counterfactual calls, each linked to the call it changes). |
 | [Harbor](https://hub.harborframework.com/HARBOR_ORG) | The study as agent tasks, graded by Brier score. `HARBOR_ORG/swingstate-read`: forecast each race on Election Day from the saved week-5 search results. `HARBOR_ORG/swingstate-season`: forecast weekly from T1 to T5, with the results each week added to the workspace. Each comes as a 20-race pilot (`-pilot`), the 57 competitive races (no suffix) and all 503 scored races (`-all`). |
 | [Prime Intellect](https://app.primeintellect.ai/dashboard/environments/PRIME_TEAM/swingstate-read) | `swingstate-read` as a verifiers environment for evaluation and RL, built on the Harbor read tasks. |
 
